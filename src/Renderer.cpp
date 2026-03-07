@@ -16,7 +16,8 @@ Renderer::Renderer(int width, int height)
     initZBuffer();
     
     // Initialize minimal SFML objects for display
-    displayImage = new sf::Image(sf::Vector2u(screenWidth, screenHeight), sf::Color::Black);
+    displayImage = new sf::Image();
+    displayImage->create(screenWidth, screenHeight, sf::Color::Black);
     
     printf("Renderer initialized: %dx%d\n", screenWidth, screenHeight);
 }
@@ -220,7 +221,7 @@ void Renderer::present(sf::RenderWindow& window) {
     for (int y = 0; y < screenHeight; ++y) {
         for (int x = 0; x < screenWidth; ++x) {
             const Color& pixel = frameBuffer[y * screenWidth + x];
-            displayImage->setPixel(sf::Vector2u(x, y), sf::Color(pixel.r, pixel.g, pixel.b));
+            displayImage->setPixel(x, y, sf::Color(pixel.r, pixel.g, pixel.b));
         }
     }
     

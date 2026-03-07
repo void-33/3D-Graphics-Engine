@@ -15,7 +15,7 @@ int main() {
   // Create SFML window
   const int WINDOW_WIDTH = 800;
   const int WINDOW_HEIGHT = 600;
-  sf::RenderWindow window(sf::VideoMode(sf::Vector2u(WINDOW_WIDTH, WINDOW_HEIGHT)), "3D Renderer");
+  sf::RenderWindow window(sf::VideoMode(WINDOW_WIDTH, WINDOW_HEIGHT), "3D Renderer");
   
   // Create renderer
   Renderer renderer(WINDOW_WIDTH, WINDOW_HEIGHT);
@@ -119,57 +119,58 @@ int main() {
   // Main render loop - continues until window is closed
   while (window.isOpen()) {
     // Process events
-    while (auto event = window.pollEvent()) {
-      if (event->is<sf::Event::Closed>()) {
+    sf::Event event;
+    while (window.pollEvent(event)) {
+      if (event.type == sf::Event::Closed) {
         cout << "Window close requested." << endl;
         window.close();
       }
-      else if (const auto* keyPressed = event->getIf<sf::Event::KeyPressed>()) {
-        if (keyPressed->scancode == sf::Keyboard::Scancode::Escape) {
+      else if (event.type == sf::Event::KeyPressed) {
+        if (event.key.code == sf::Keyboard::Escape) {
           cout << "ESC key pressed - exiting." << endl;
           window.close();
         }
         // Toggle between mesh and lighting rendering
-        else if (keyPressed->scancode == sf::Keyboard::Scancode::Space) {
+        else if (event.key.code == sf::Keyboard::Space) {
           useLighting = !useLighting;
           cout << "Switched to " << (useLighting ? "Lighting" : "Mesh") << " rendering" << endl;
         }
         // Arrow key controls for camera movement
-        else if (keyPressed->scancode == sf::Keyboard::Scancode::Up) {
+        else if (event.key.code == sf::Keyboard::Up) {
           // camera.position.z -= cameraSpeed; // Move forward
           positionY -= movementSpeed;
           cout << "Camera forward - Z: " << camera.position.z << endl;
         }
-        else if (keyPressed->scancode == sf::Keyboard::Scancode::Down) {
+        else if (event.key.code == sf::Keyboard::Down) {
           // camera.position.z += cameraSpeed; // Move backward
           positionY += movementSpeed;
           cout << "Camera backward - Z: " << camera.position.z << endl;
         }
-        else if (keyPressed->scancode == sf::Keyboard::Scancode::Left) {
+        else if (event.key.code == sf::Keyboard::Left) {
           // camera.position.x -= cameraSpeed; // Move left
           positionX -= movementSpeed;
           cout << "Camera left - X: " << camera.position.x << endl;
         }
-        else if (keyPressed->scancode == sf::Keyboard::Scancode::Right) {
+        else if (event.key.code == sf::Keyboard::Right) {
           // camera.position.x += cameraSpeed; // Move right
           positionX += movementSpeed;
           cout << "Camera right - X: " << camera.position.x << endl;
         }
         // H/L keys for cube rotation around Y-axis
-        else if (keyPressed->scancode == sf::Keyboard::Scancode::H) {
+        else if (event.key.code == sf::Keyboard::H) {
           rotationY -= rotationSpeed; // Rotate left around Y-axis
           cout << "Cube rotate left - Y: " << rotationY << endl;
         }
-        else if (keyPressed->scancode == sf::Keyboard::Scancode::L) {
+        else if (event.key.code == sf::Keyboard::L) {
           rotationY += rotationSpeed; // Rotate right around Y-axis
           cout << "Cube rotate right - Y: " << rotationY << endl;
         }
         // J/K keys for cube rotation around X-axis
-        else if (keyPressed->scancode == sf::Keyboard::Scancode::J) {
+        else if (event.key.code == sf::Keyboard::J) {
           rotationX += rotationSpeed; // Rotate down around X-axis
           cout << "Cube rotate down - X: " << rotationX << endl;
         }
-        else if (keyPressed->scancode == sf::Keyboard::Scancode::K) {
+        else if (event.key.code == sf::Keyboard::K) {
           rotationX -= rotationSpeed; // Rotate up around X-axis
           cout << "Cube rotate up - X: " << rotationX << endl;
         }
